@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Price Estimator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/predict.css') }}">
+</head>
+
+<body>
+
+<div class="predict-wrapper">
+
+    <div class="house">
+        <img src="{{ url_for('static', filename='images/predict_house.png') }}">
+    </div>
+
+    <div class="card">
+        <h2>🏠 AI Price Estimator</h2>
+
+        <form method="POST" action="/predict">
+
+            <input type="number" name="area" placeholder="Area (sq ft)" required>
+
+            <select name="location">
+                {% for loc in locations %}
+                <option value="{{ loc }}">{{ loc }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="number" name="bath" placeholder="Bathrooms" required>
+            <input type="number" name="bhk" placeholder="BHK" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">{{ prediction }}</div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+</head>
+
+<body>
+
+<div class="home-container">
+
+    <div class="text">
+        <h1>AI Powered<br>House Price Prediction</h1>
+        <p>
+            Predict property prices using Machine Learning and Smart AI Models.
+        </p>
+
+        <a href="/predict-page" class="btn">
+            Start Prediction →
+        </a>
+    </div>
+
+    <div class="image">
+        <img src="{{ url_for('static', filename='images/home_house.png') }}">
+    </div>
+
+</div>
+
+</body>
+</html>
